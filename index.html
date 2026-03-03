@@ -1,10 +1,9 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>RAZEL - Sorgu Paneli</title>
+    <title>RAZEL - Gelişmiş Sorgu Paneli</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root { --bg: #0d0d0d; --side: #161616; --accent: #00ff00; --text: #e0e0e0; }
@@ -17,17 +16,17 @@
         .mobile-header { display: none; background: var(--side); padding: 15px; border-bottom: 1px solid #222; position: sticky; top: 0; z-index: 998; align-items: center; }
         .hamburger { font-size: 24px; color: var(--accent); cursor: pointer; margin-right: 15px; }
         .nav-links { flex: 1; padding-top: 10px; overflow-y: auto; }
-        .nav-item { padding: 15px 25px; display: flex; align-items: center; cursor: pointer; transition: 0.2s; color: #bbb; border-left: 4px solid transparent; }
-        .nav-item i { width: 30px; font-size: 18px; }
+        .nav-item { padding: 12px 25px; display: flex; align-items: center; cursor: pointer; transition: 0.2s; color: #bbb; border-left: 4px solid transparent; font-size: 14px; }
+        .nav-item i { width: 25px; font-size: 16px; }
         .nav-item:hover, .nav-item.active { background: #222; color: #fff; border-left-color: var(--accent); }
         .main { margin-left: 0; padding: 20px; transition: 0.3s; }
-        @media (min-width: 992px) { .sidebar { left: 0; } .main { margin-left: 280px; } .mobile-header { display: none; } }
+        @media (min-width: 992px) { .sidebar { left: 0; } .main { margin-left: 280px; } }
         @media (max-width: 991px) { .mobile-header { display: flex; } }
         .container { background: var(--side); padding: 25px; border-radius: 12px; border: 1px solid #222; margin-top: 20px; }
-        input { width: 100%; padding: 15px; background: #000; border: 1px solid #333; color: var(--accent); border-radius: 8px; margin: 10px 0; outline: none; box-sizing: border-box; }
+        input { width: 100%; padding: 15px; background: #000; border: 1px solid #333; color: var(--accent); border-radius: 8px; margin: 5px 0; outline: none; box-sizing: border-box; }
         button { width: 100%; padding: 15px; background: var(--accent); border: none; color: #000; font-weight: bold; border-radius: 8px; cursor: pointer; margin-top: 10px; }
         .result { margin-top: 25px; background: #000; border-radius: 10px; padding: 20px; border: 1px dashed var(--accent); display: none; }
-        pre { white-space: pre-wrap; word-wrap: break-word; font-size: 14px; color: var(--accent); margin: 0; }
+        pre { white-space: pre-wrap; word-wrap: break-word; font-size: 13px; color: var(--accent); margin: 0; font-family: 'Courier New', monospace; }
         #overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 990; }
         #overlay.active { display: block; }
     </style>
@@ -51,36 +50,39 @@
     <div id="overlay" onclick="toggleMenu()"></div>
 
     <div class="sidebar" id="sidebar-ui">
-        <div class="logo-area">RAZEL Panele Hoş Geldiniz</div>
+        <div class="logo-area">RAZEL DEVELOPER</div>
         <div class="nav-links">
-            <div class="nav-item active" onclick="tab('tc')"><i class="fa-solid fa-id-card"></i> TC Sorgu</div>
-            <div class="nav-item" onclick="tab('adsoyad')"><i class="fa-solid fa-users"></i> Ad Soyad Sorgu</div>
-            <div class="nav-item" onclick="tab('adres')"><i class="fa-solid fa-map-location-dot"></i> Adres Sorgu</div>
+            <div class="nav-item active" onclick="tab('tcpro')"><i class="fa-solid fa-id-card"></i> TC Sorgu PRO</div>
+            <div class="nav-item" onclick="tab('adsoyadpro')"><i class="fa-solid fa-users"></i> Ad Soyad Sorgu</div>
+            <div class="nav-item" onclick="tab('ailepro')"><i class="fa-solid fa-people-group"></i> Aile Sorgu</div>
+            <div class="nav-item" onclick="tab('soyagaci')"><i class="fa-solid fa-sitemap"></i> Soyağacı Sorgu</div>
+            <div class="nav-item" onclick="tab('adrespro')"><i class="fa-solid fa-map-location-dot"></i> Adres Sorgu</div>
             <div class="nav-item" onclick="tab('isyeri')"><i class="fa-solid fa-building"></i> İşyeri Sorgu</div>
-            <div class="nav-item" onclick="tab('sulale')"><i class="fa-solid fa-sitemap"></i> Sülale Sorgu</div>
+            <div class="nav-item" onclick="tab('tapu')"><i class="fa-solid fa-house-chimney"></i> Tapu Sorgu</div>
+            <div class="nav-item" onclick="tab('iban')"><i class="fa-solid fa-credit-card"></i> IBAN Sorgu</div>
+            <div class="nav-item" onclick="tab('gncloperator')"><i class="fa-solid fa-tower-cell"></i> Operatör Sorgu</div>
             <div class="nav-item" onclick="tab('tcgsm')"><i class="fa-solid fa-mobile-button"></i> TC-GSM Sorgu</div>
             <div class="nav-item" onclick="tab('gsmtc')"><i class="fa-solid fa-phone"></i> GSM-TC Sorgu</div>
         </div>
     </div>
 
-    <div class="main" id="content-ui" style="display:none; visibility: hidden;">
-        <h2 id="title">TC Sorgulama</h2>
+    <div class="main" id="content-ui" style="display:none;">
+        <h2 id="title">TC Sorgulama PRO</h2>
         <div class="container">
-            <div id="inputs"><input type="text" id="v1" placeholder="Veriyi girin..."></div>
+            <div id="inputs"><input type="text" id="v1" placeholder="TC Kimlik Numarası"></div>
             <button onclick="sorgula()">SORGULA</button>
         </div>
         <div id="res-box" class="result"><pre id="output"></pre></div>
     </div>
 
     <script>
-        let mode = 'tc';
-        const api = "https://arastir.sbs/api";
+        let mode = 'tcpro';
+        const apiBase = "https://punisherapi.alwaysdata.net/apiservices";
 
         function checkKey() {
             if(document.getElementById('main-key').value === "RAZELTHEBEST") {
                 document.getElementById('key-screen').style.display = 'none';
                 document.getElementById('content-ui').style.display = 'block';
-                document.getElementById('content-ui').style.visibility = 'visible';
                 if(window.innerWidth < 992) document.getElementById('mob-head').style.display = 'flex';
             } else { alert("Hatalı Anahtar!"); }
         }
@@ -96,36 +98,61 @@
             event.currentTarget.classList.add('active');
             document.getElementById('title').innerText = event.currentTarget.innerText;
             if(window.innerWidth < 992) toggleMenu();
+            
             const inp = document.getElementById('inputs');
-            if(m === 'adsoyad') {
-                inp.innerHTML = `<input id="ad" placeholder="Ad"><input id="so" placeholder="Soyad"><input id="il" placeholder="İl"><input id="ce" placeholder="İlçe">`;
-            } else if(m === 'gsmtc') {
+            if(m === 'adsoyadpro') {
+                inp.innerHTML = `
+                    <input id="ad" placeholder="Ad">
+                    <input id="so" placeholder="Soyad">
+                    <input id="il" placeholder="İl">
+                `;
+            } else if(m === 'iban') {
+                inp.innerHTML = `<input id="v1" placeholder="TR... (IBAN No)">`;
+            } else if(m === 'gncloperator' || m === 'gsmtc') {
                 inp.innerHTML = `<input id="v1" placeholder="Telefon (5xx...)">`;
             } else {
-                inp.innerHTML = `<input id="v1" placeholder="Sorgulanacak Veriyi Girin">`;
+                inp.innerHTML = `<input id="v1" placeholder="TC Kimlik No">`;
             }
         }
 
         async function sorgula() {
-            let targetUrl = `${api}/${mode}.php?`;
-            if(mode === 'adsoyad') {
-                targetUrl += `adi=${document.getElementById('ad').value}&soyadi=${document.getElementById('so').value}&il=${document.getElementById('il').value}&ilce=${document.getElementById('ce').value}`;
+            let url = `${apiBase}/${mode}.php?`;
+            
+            if(mode === 'adsoyadpro') {
+                const ad = document.getElementById('ad').value;
+                const so = document.getElementById('so').value;
+                const il = document.getElementById('il').value;
+                url += `ad=${ad}&soyad=${so}&il=${il}`;
+            } else if(mode === 'iban') {
+                url += `iban=${document.getElementById('v1').value}`;
+            } else if(mode === 'gncloperator') {
+                url += `numara=${document.getElementById('v1').value}`;
             } else if(mode === 'gsmtc') {
-                targetUrl += `gsm=${document.getElementById('v1').value}`;
+                url += `gsm=${document.getElementById('v1').value}`;
             } else {
-                targetUrl += `tc=${document.getElementById('v1').value}`;
+                url += `tc=${document.getElementById('v1').value}`;
             }
 
-            document.getElementById('res-box').style.display = 'block';
-            document.getElementById('output').innerText = "🔄 Sorgu gönderiliyor, lütfen bekleyin...";
+            const resBox = document.getElementById('res-box');
+            const output = document.getElementById('output');
+            
+            resBox.style.display = 'block';
+            output.innerText = "🔄 Veri çekiliyor, lütfen bekleyin...";
 
-            // Bağlantı hatasını aşmak için alternatif yöntem
             try {
-                const response = await fetch("https://corsproxy.io/?" + encodeURIComponent(targetUrl));
-                const text = await response.text();
-                document.getElementById('output').innerText = text;
+                // CORS engeline karşı proxy kullanımı
+                const response = await fetch("https://corsproxy.io/?" + encodeURIComponent(url));
+                const data = await response.text();
+                
+                try {
+                    // Eğer gelen veri JSON ise daha güzel göster
+                    const jsonData = JSON.parse(data);
+                    output.innerText = JSON.stringify(jsonData, null, 4);
+                } catch(e) {
+                    output.innerText = data;
+                }
             } catch(e) {
-                document.getElementById('output').innerText = "Bağlantı Hatası: Tarayıcı API'ye erişimi engelledi.\nLütfen API sunucusunun aktif olduğundan emin olun.";
+                output.innerText = "Bağlantı Hatası: API sunucusuna erişilemedi veya CORS engeli oluştu.";
             }
         }
     </script>
